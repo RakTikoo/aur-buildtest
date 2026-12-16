@@ -1,0 +1,23 @@
+# Maintainer: Rakshit Tikoo <rakshittikoo17@gmail.com>
+pkgname=egfr-batch
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Batch-compute eGFR from a CSV of age, sex and creatinine with the published CKD-EPI 2021 equations (creatinine and creatinine-cystatin C), plus Cockcroft-Gault and de-indexed values. The creatinine unit (mg/dL or µmol/L) must be declared — the tool refuses to guess. Research/educational only; not a medical device."
+arch=('any')
+url="https://github.com/RakTikoo/egfr-batch"
+license=('MIT')
+depends=('python')
+makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/RakTikoo/egfr-batch/archive/refs/tags/v0.1.0.tar.gz")
+sha256sums=('b706d4bb3c2f6075325e68b18a4f24d3720ed0e222c709550517a88491dd06e5')
+
+build() {
+  cd "$pkgname-$pkgver"
+  python -m build --wheel --no-isolation
+}
+
+package() {
+  cd "$pkgname-$pkgver"
+  python -m installer --destdir="$pkgdir" dist/*.whl
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

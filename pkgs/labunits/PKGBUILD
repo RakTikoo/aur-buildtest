@@ -1,0 +1,23 @@
+# Maintainer: Rakshit Tikoo <rakshittikoo17@gmail.com>
+pkgname=labunits
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Batch-convert a lab-results CSV between conventional (US) units and SI units — glucose mg/dL to mmol/L, creatinine to µmol/L, HbA1c % to mmol/mol, BUN to urea — for 60 analytes, each factor verified against two authorities; analytes with no single verified factor are refused, with the reason. Research/educational only; not a medical device."
+arch=('any')
+url="https://github.com/RakTikoo/labunits"
+license=('MIT')
+depends=('python')
+makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/RakTikoo/labunits/archive/refs/tags/v0.1.0.tar.gz")
+sha256sums=('5acc596c59786a14b6417c31033a89c574093633094067b97b4362215f213fd5')
+
+build() {
+  cd "$pkgname-$pkgver"
+  python -m build --wheel --no-isolation
+}
+
+package() {
+  cd "$pkgname-$pkgver"
+  python -m installer --destdir="$pkgdir" dist/*.whl
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

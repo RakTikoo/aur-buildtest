@@ -1,0 +1,23 @@
+# Maintainer: Rakshit Tikoo <rakshittikoo17@gmail.com>
+pkgname=blockrandom
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Generate seeded permuted-block randomization lists for small clinical trials: state the arms, ratio, block sizes, strata and a seed, and get the full allocation list, a sealed enrolment list, per-stratum files, an audit log and a methods paragraph — reproducible byte-for-byte from the seed. Research/educational tool; not a medical device."
+arch=('any')
+url="https://github.com/RakTikoo/blockrandom"
+license=('MIT')
+depends=('python')
+makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/RakTikoo/blockrandom/archive/refs/tags/v0.1.0.tar.gz")
+sha256sums=('d1aad510335102b224293a3890b35293b9ce2c0b6a922d649e5fd6e95f1001e1')
+
+build() {
+  cd "$pkgname-$pkgver"
+  python -m build --wheel --no-isolation
+}
+
+package() {
+  cd "$pkgname-$pkgver"
+  python -m installer --destdir="$pkgdir" dist/*.whl
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

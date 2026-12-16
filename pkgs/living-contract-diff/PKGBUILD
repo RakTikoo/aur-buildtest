@@ -1,0 +1,23 @@
+# Maintainer: Rakshit Tikoo <rakshittikoo17@gmail.com>
+pkgname=living-contract-diff
+pkgver=0.3.1
+pkgrel=1
+pkgdesc="Learn what your API actually returns from recorded traffic, then diff that observed contract against your OpenAPI spec (JSON or YAML) and report the drift."
+arch=('any')
+url="https://github.com/RakTikoo/living-contract-diff"
+license=('MIT')
+depends=('python')
+makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/RakTikoo/living-contract-diff/archive/refs/tags/v0.3.1.tar.gz")
+sha256sums=('8e9878063b68a48f64d03253cd889ae5a23834c5bd93153e7e8e46dc651a7b5d')
+
+build() {
+  cd "$pkgname-$pkgver"
+  python -m build --wheel --no-isolation
+}
+
+package() {
+  cd "$pkgname-$pkgver"
+  python -m installer --destdir="$pkgdir" dist/*.whl
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

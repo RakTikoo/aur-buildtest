@@ -1,0 +1,23 @@
+# Maintainer: Rakshit Tikoo <rakshittikoo17@gmail.com>
+pkgname=dwccheck
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Check a Darwin Core occurrence file locally, before you upload it to GBIF — GBIF's own flag names, offline, no dependencies."
+arch=('any')
+url="https://github.com/RakTikoo/dwccheck"
+license=('MIT')
+depends=('python')
+makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/RakTikoo/dwccheck/archive/refs/tags/v0.1.0.tar.gz")
+sha256sums=('9d3c2784fe524fea5156e5ff0e2f085bddbd6d8999bae8d52c1485baff16de11')
+
+build() {
+  cd "$pkgname-$pkgver"
+  python -m build --wheel --no-isolation
+}
+
+package() {
+  cd "$pkgname-$pkgver"
+  python -m installer --destdir="$pkgdir" dist/*.whl
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

@@ -1,0 +1,23 @@
+# Maintainer: Rakshit Tikoo <rakshittikoo17@gmail.com>
+pkgname=safeharbor-check
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Check a structured CSV against the HIPAA Safe Harbor identifier classes (45 CFR 164.514(b)(2)) — a checker only, it certifies nothing."
+arch=('any')
+url="https://github.com/RakTikoo/safeharbor-check"
+license=('MIT')
+depends=('python')
+makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/RakTikoo/safeharbor-check/archive/refs/tags/v0.1.0.tar.gz")
+sha256sums=('09a5d71b20727e4e63051a4dfd4cf5df3bfaacab105b8887c89a639403a6146b')
+
+build() {
+  cd "$pkgname-$pkgver"
+  python -m build --wheel --no-isolation
+}
+
+package() {
+  cd "$pkgname-$pkgver"
+  python -m installer --destdir="$pkgdir" dist/*.whl
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

@@ -1,0 +1,23 @@
+# Maintainer: Rakshit Tikoo <rakshittikoo17@gmail.com>
+pkgname=adifcheck
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Check a ham-radio log's contents against the ADIF 3.1.8 spec — the values LoTW/eQSL reject — before you upload."
+arch=('any')
+url="https://github.com/RakTikoo/adifcheck"
+license=('MIT')
+depends=('python')
+makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/RakTikoo/adifcheck/archive/refs/tags/v0.1.0.tar.gz")
+sha256sums=('905f5078ac4f26a0a57f231a44f7debc2820571c9b34d8ed7a59124f9e99f05e')
+
+build() {
+  cd "$pkgname-$pkgver"
+  python -m build --wheel --no-isolation
+}
+
+package() {
+  cd "$pkgname-$pkgver"
+  python -m installer --destdir="$pkgdir" dist/*.whl
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

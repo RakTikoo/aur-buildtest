@@ -1,0 +1,23 @@
+# Maintainer: Rakshit Tikoo <rakshittikoo17@gmail.com>
+pkgname=handoff-reconciler
+pkgver=0.2.1
+pkgrel=1
+pkgdesc="Verify AI coding-session handoffs against git ground truth — freeze a structured handoff, then get a traffic-light drift report at resume. Python stdlib only, deterministic, no LLM in the tool."
+arch=('any')
+url="https://github.com/RakTikoo/handoff-reconciler"
+license=('MIT')
+depends=('python')
+makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/RakTikoo/handoff-reconciler/archive/refs/tags/v0.2.1.tar.gz")
+sha256sums=('f66a87c69227e4011c47a71b4109f9dc9b2b54181b05cafe79414b91cc30dda5')
+
+build() {
+  cd "$pkgname-$pkgver"
+  python -m build --wheel --no-isolation
+}
+
+package() {
+  cd "$pkgname-$pkgver"
+  python -m installer --destdir="$pkgdir" dist/*.whl
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

@@ -1,0 +1,23 @@
+# Maintainer: Rakshit Tikoo <rakshittikoo17@gmail.com>
+pkgname=phantomdep-pr-gate
+pkgver=0.3.1
+pkgrel=1
+pkgdesc="GitHub Action that flags phantom dependencies in pull requests — packages that don't exist, are brand new, or are barely downloaded."
+arch=('any')
+url="https://github.com/RakTikoo/phantomdep-pr-gate"
+license=('MIT')
+depends=('python')
+makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/RakTikoo/phantomdep-pr-gate/archive/refs/tags/v0.3.1.tar.gz")
+sha256sums=('21340c07b4d33d8f12abd0f0ea07a0e1b95fb5ab6edbd1c8abfcd47b3f4d64ad')
+
+build() {
+  cd "$pkgname-$pkgver"
+  python -m build --wheel --no-isolation
+}
+
+package() {
+  cd "$pkgname-$pkgver"
+  python -m installer --destdir="$pkgdir" dist/*.whl
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

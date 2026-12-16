@@ -1,0 +1,23 @@
+# Maintainer: Rakshit Tikoo <rakshittikoo17@gmail.com>
+pkgname=bjd
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Convert a column of observation times in a CSV or FITS table to BJD_TDB (barycentric Julian date). You must state the input format (JD, MJD or ISO) and time scale (UTC, TT, TAI or TDB) — the tool refuses to guess, so times are never silently shifted."
+arch=('any')
+url="https://github.com/RakTikoo/bjd"
+license=('MIT')
+depends=('python' 'python-astropy' 'python-numpy')
+makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/RakTikoo/bjd/archive/refs/tags/v0.1.0.tar.gz")
+sha256sums=('7235f610bad7868d7c561b99333fed98e8d7c90893d9961208e765f6b16a79e1')
+
+build() {
+  cd "$pkgname-$pkgver"
+  python -m build --wheel --no-isolation
+}
+
+package() {
+  cd "$pkgname-$pkgver"
+  python -m installer --destdir="$pkgdir" dist/*.whl
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

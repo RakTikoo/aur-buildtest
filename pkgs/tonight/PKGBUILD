@@ -1,0 +1,23 @@
+# Maintainer: Rakshit Tikoo <rakshittikoo17@gmail.com>
+pkgname=tonight
+pkgver=0.1.1
+pkgrel=1
+pkgdesc="Plan one night of telescope observing: give a CSV of targets (name, RA, Dec), a site as coordinates and a date — get a ranked plan with each target's observable window (airmass under 2), best time and Moon separation, plus plain reasons for targets that are not up. Runs offline."
+arch=('any')
+url="https://github.com/RakTikoo/tonight"
+license=('MIT')
+depends=('python' 'python-astroplan' 'python-astropy' 'python-numpy')
+makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/RakTikoo/tonight/archive/refs/tags/v0.1.1.tar.gz")
+sha256sums=('0fd9bd936ee860cc4da177321d0c4f3733135f6a233cfc86bb19ece8273f777c')
+
+build() {
+  cd "$pkgname-$pkgver"
+  python -m build --wheel --no-isolation
+}
+
+package() {
+  cd "$pkgname-$pkgver"
+  python -m installer --destdir="$pkgdir" dist/*.whl
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

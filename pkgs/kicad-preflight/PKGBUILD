@@ -1,0 +1,23 @@
+# Maintainer: Rakshit Tikoo <rakshittikoo17@gmail.com>
+pkgname=kicad-preflight
+pkgver=0.7.1
+pkgrel=1
+pkgdesc="Pre-order checker for KiCad PCB projects — BOM, Gerber package, netlist/ERC-lite and schematic-PCB parity checks that catch what DRC misses before you order."
+arch=('any')
+url="https://github.com/RakTikoo/kicad-preflight"
+license=('MIT')
+depends=('python')
+makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/RakTikoo/kicad-preflight/archive/refs/tags/v0.7.1.tar.gz")
+sha256sums=('a12abd75f3ea0981365627e2df41d17b4bb0f1cd3e2dd30ac32cf17ae2a71f0e')
+
+build() {
+  cd "$pkgname-$pkgver"
+  python -m build --wheel --no-isolation
+}
+
+package() {
+  cd "$pkgname-$pkgver"
+  python -m installer --destdir="$pkgdir" dist/*.whl
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

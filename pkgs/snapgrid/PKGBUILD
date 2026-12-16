@@ -1,0 +1,23 @@
+# Maintainer: Rakshit Tikoo <rakshittikoo17@gmail.com>
+pkgname=snapgrid
+pkgver=0.1.1
+pkgrel=1
+pkgdesc="CLI tool that recovers the pixel grid from damaged pixel art — sprites upscaled with smoothing, AI-generated or JPEG-damaged — and snaps them back to clean pixel art with one shared grid and palette. Abstains when no grid can be proven."
+arch=('any')
+url="https://github.com/RakTikoo/snapgrid"
+license=('MIT')
+depends=('python' 'python-numpy' 'python-pillow')
+makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/RakTikoo/snapgrid/archive/refs/tags/v0.1.1.tar.gz")
+sha256sums=('5d986657ae888fd581978ad4568a1d0ca4f73ad5a39964793d00c9d1393c1e3f')
+
+build() {
+  cd "$pkgname-$pkgver"
+  python -m build --wheel --no-isolation
+}
+
+package() {
+  cd "$pkgname-$pkgver"
+  python -m installer --destdir="$pkgdir" dist/*.whl
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

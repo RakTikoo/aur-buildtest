@@ -1,0 +1,23 @@
+# Maintainer: Rakshit Tikoo <rakshittikoo17@gmail.com>
+pkgname=growthz
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Batch-compute CDC growth z-scores and percentiles for a whole CSV of child measurements (weight, length, height, head circumference, BMI) using the CDC 2000 LMS method and the CDC's own published LMS tables, bundled verbatim so it runs offline. Research and educational tool only; not a medical device."
+arch=('any')
+url="https://github.com/RakTikoo/growthz"
+license=('MIT')
+depends=('python')
+makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/RakTikoo/growthz/archive/refs/tags/v0.1.0.tar.gz")
+sha256sums=('23c3e8405d42ccedc806876894e88d807c40b82f4d1198d993e1e45a6f985184')
+
+build() {
+  cd "$pkgname-$pkgver"
+  python -m build --wheel --no-isolation
+}
+
+package() {
+  cd "$pkgname-$pkgver"
+  python -m installer --destdir="$pkgdir" dist/*.whl
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

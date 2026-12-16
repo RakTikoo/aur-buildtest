@@ -1,0 +1,52 @@
+name: AUR PKGBUILD build test
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      packages:
+        description: "Comma-separated package subset (blank = all 24)"
+        required: false
+        default: ""
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.set.outputs.matrix }}
+    steps:
+      - id: set
+        env:
+          PKGS: ${{ inputs.packages }}
+        run: |
+          ALL='["skillscan","kicad-preflight","expiry-radar","ci-command-truth","phantomdep-pr-gate","stranger-suite","handoff-reconciler","living-contract-diff","epochmatch","bjd","fitslog","tonight","fitspeek","egfr-batch","labunits","growthz","safeharbor-check","blockrandom","seamproof","patchproof","snapgrid","adifcheck","dwccheck","icslint"]'
+          if [ -n "$PKGS" ]; then
+            LIST=$(printf '%s' "$PKGS" | python3 -c "import sys,json; print(json.dumps([p.strip() for p in sys.stdin.read().split(',') if p.strip()]))")
+          else
+            LIST="$ALL"
+          fi
+          echo "matrix={\"pkg\": $LIST}" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: plan
+    runs-on: ubuntu-latest
+    container: archlinux:latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - name: Install git (needed by actions/checkout inside the container)
+        run: pacman -Syu --noconfirm --needed git
+      - uses: actions/checkout@v4
+      - name: Build ${{ matrix.pkg }}
+        run: bash build-one.sh "${{ matrix.pkg }}"
+      - name: Upload result artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: result-${{ matrix.pkg }}
+          path: results/${{ matrix.pkg }}/
+          if-no-files-found: ignore

@@ -1,0 +1,23 @@
+# Maintainer: Rakshit Tikoo <rakshittikoo17@gmail.com>
+pkgname=stranger-suite
+pkgver=0.1.1
+pkgrel=1
+pkgdesc="Fresh-eyes testing for AI agents — tests whether your README actually works for a newcomer, and probes your API the way a stranger would. Bring your own key."
+arch=('any')
+url="https://github.com/RakTikoo/stranger-suite"
+license=('MIT')
+depends=('python')
+makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/RakTikoo/stranger-suite/archive/refs/tags/v0.1.1.tar.gz")
+sha256sums=('ca7f3e49038631bda9acc8e79eb1036e13420cbd0595e9991da78e91b1b3fa2c')
+
+build() {
+  cd "$pkgname-$pkgver"
+  python -m build --wheel --no-isolation
+}
+
+package() {
+  cd "$pkgname-$pkgver"
+  python -m installer --destdir="$pkgdir" dist/*.whl
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}
